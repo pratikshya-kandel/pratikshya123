@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Light is Related to Plants, Humans & Animals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8f9fb 0%, #f2f0f3 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 3%;
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            min-height: 100vh;
+            background: white;
+            border-radius: 1%;
+            box-shadow: none;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #FFD700, #FFA500,#e0a54c);
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.4em;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr 1fr;
+            min-height: 520px;
+        }
+
+        .nav-section {
+            background: #f0f4ff;
+            padding: 20px;
+            border-right: 3px solid #ddd;
+        }
+
+        .nav-btn {
+            width: 100%;
+            padding: 20px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn.plants {
+            background: linear-gradient(135deg, #81C784, #4CAF50);
+            color: white;
+        }
+
+        .nav-btn.humans {
+            background: linear-gradient(135deg, #64B5F6, #2196F3);
+            color: white;
+        }
+
+        .nav-btn.animals {
+            background: linear-gradient(135deg, #FFB74D, #FF9800);
+            color: white;
+        }
+
+        .nav-btn.quiz {
+            background: linear-gradient(135deg, #BA68C8, #9C27B0);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn.active {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .visual-section {
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .visual-content {
+            text-align: center;
+            display: none;
+            width: 100%;
+        }
+
+        .visual-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .image-container {
+            margin: 20px 0;
+            min-height: 260px;
+        }
+
+        .image-container img {
+            max-height: 560px;
+            width: auto;
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s;
+            object-fit: contain;
+        }
+
+        .no-light img {
+            filter: grayscale(100%) brightness(0.5);
+        }
+
+        .toggle-btn {
+            padding: 14px 35px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 18px 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .toggle-btn.on {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+        }
+
+        .toggle-btn.off {
+            background: linear-gradient(135deg, #757575, #424242);
+            color: white;
+        }
+
+        .activity-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+
+        .activity-btn {
+            padding: 9px 15px;
+            font-size: 0.9em;
+            border: 2px solid;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .activity-btn.plants-btn {
+            border-color: #4CAF50;
+            color: #4CAF50;
+        }
+
+        .activity-btn.plants-btn:hover,
+        .activity-btn.plants-btn.active {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .activity-btn.humans-btn {
+            border-color: #2196F3;
+            color: #2196F3;
+        }
+
+        .activity-btn.humans-btn:hover,
+        .activity-btn.humans-btn.active {
+            background: #2196F3;
+            color: white;
+        }
+
+        .activity-btn.animals-btn {
+            border-color: #FF9800;
+            color: #FF9800;
+        }
+
+        .activity-btn.animals-btn:hover,
+        .activity-btn.animals-btn.active {
+            background: #FF9800;
+            color: white;
+        }
+
+        .description-section {
+            padding: 35px;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .description-content {
+            display: none;
+            font-size: 1.25em;
+            line-height: 1.7;
+            color: #333;
+            width: 100%;
+        }
+
+        .description-content.active {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .description-box {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            border-left: 5px solid #FFD700;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .quiz-container {
+            padding: 20px;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 14px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 900px;
+           margin: 14px 0 ;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .quiz-option {
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            font-size: 1.1em;
+        }
+
+        .quiz-option:hover {
+            background: #f0f4ff;
+            border-color: #667eea;
+        }
+
+        .quiz-option.correct {
+            background: #C8E6C9;
+            border-color: #4CAF50;
+            animation: correctPulse 0.5s;
+        }
+
+        .quiz-option.wrong {
+            background: #FFCDD2;
+            border-color: #F44336;
+            animation: shake 0.5s;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 30px;
+            font-size: 1.6em;
+            font-weight: bold;
+            margin-top: 20px;
+            border-radius: 10px;
+            display: none;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* =====================================
+   SAME LAYOUT UNTIL 681px
+   ===================================== */
+@media (max-width: 681px) {
+    .main-content {
+        grid-template-columns: 150px 1fr;
+        grid-template-areas:
+            "nav visual"
+            "nav description";
+    }
+
+    .nav-section {
+        grid-area: nav;
+        border-right: 2px solid #ddd;
+        border-bottom: none;
+    }
+
+    .visual-section {
+        grid-area: visual;
+        padding: 15px;
+    }
+
+    .description-section {
+        grid-area: description;
+        padding: 15px;
+    }
+}
+/* Reduce gap between image and description in 2-column layout */
+/* =====================================
+   FIX GAP BETWEEN IMAGE & DESCRIPTION
+   ONLY IN TWO-COLUMN LAYOUT
+   ===================================== */
+@media (max-width: 681px) {
+
+    .visual-section {
+        padding-bottom: 4px;
+    }
+
+    .image-container {
+        margin-bottom: 4px;
+    }
+
+    .description-section {
+        padding-top: 4px;
+    }
+}
+
+
+/* =====================================
+   SHRINK BUT KEEP 2 COLUMNS
+   ===================================== */
+@media (max-width: 480px) {
+
+    /* Main layout */
+    .main-content {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Navigation section */
+    .nav-section {
+        border-right: none;
+        border-bottom: 2px solid #ddd;
+        padding: 10px;
+    }
+
+    /* Image container – SAME SIZE FOR ALL */
+    .image-container {
+        width: 100%;
+        height: 180px;            /* 👈 fixed height */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;       /* reduced gap */
+    }
+
+    .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;        /* 👈 keeps same size */
+        border-radius: 14px;
+    }
+
+    /* Day / Night / Toggle button */
+    .day-night-btn,
+    .toggle-btn {
+        margin-top: 6px;
+        padding: 14px 20px;
+        font-size: 16px;
+    }
+
+    /* Button wrapper spacing */
+    .action-section,
+    .button-container {
+        margin-top: 6px;
+    }
+
+    /* Text area */
+    .description-content {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    /* Navigation buttons */
+    .nav-btn {
+        font-size: 14px;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+}
+
+/* =====================================
+   FINAL SIZE — 300px
+   ===================================== */
+@media (max-width: 300px) {
+    .main-content {
+        grid-template-columns: 95px 1fr;
+    }
+
+    .nav-btn {
+        font-size: 0.65em;
+        padding: 6px;
+        margin: 5px 0;
+    }
+
+    .toggle-btn {
+        font-size: 0.7em;
+        padding: 6px 12px;
+    }
+
+    .image-container img {
+        max-height: 110px;
+    }
+
+    .description-box {
+        font-size: 0.8em;
+        padding: 10px;
+    }
+
+    .activity-btn {
+        font-size: 0.6em;
+        padding: 5px 8px;
+    }
+
+}
+/* ===============================
+   QUIZ FULL WIDTH FIX (REAL)
+   =============================== */
+.visual-section.quiz-full {
+    grid-column: 2 / 4;   /* span both content columns */
+}
+
+.description-section.quiz-hide {
+    display: none;        /* hide description during quiz */
+}
+
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="topix">🌞 How Light is Related to Plants, Humans & Animals 🌞</h1>
+            <p style="font-size: 1.2em; margin-top: 10px;">See what happens with light ON and OFF!</p>
+        </div>
+
+        <div class="main-content">
+            <div class="nav-section">
+                <button class="nav-btn plants active" onclick="showSection('plants', event)">🌱 Plants</button>
+                <button class="nav-btn humans" onclick="showSection('humans', event)">👦 Humans</button>
+                <button class="nav-btn animals" onclick="showSection('animals', event)">🦁 Animals</button>
+                <button class="nav-btn quiz" onclick="showSection('quiz', event)">📝 Quiz</button>
+            </div>
+
+            <div class="visual-section">
+                <!-- Plants -->
+                <div class="visual-content active" id="plants-visual">
+                    <div class="image-container" id="plant-image">
+                        <img id="plant-img" src="https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400" alt="Plant Photosynthesis">
+                    </div>
+                    <button class="toggle-btn on" id="plant-toggle" onclick="togglePlant()">☀️ Sunlight ON</button>
+                </div>
+
+                <!-- Humans -->
+                <div class="visual-content" id="humans-visual">
+                    <div class="image-container" id="human-image">
+                        <img id="human-img" src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400" alt="Human Reading">
+                    </div>
+                    <button class="toggle-btn on" id="human-toggle" onclick="toggleHuman()">💡 Light ON</button>
+                </div>
+
+                <!-- Animals -->
+                <div class="visual-content" id="animals-visual">
+                    <div class="image-container" id="animal-image">
+                        <img id="animal-img" src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=400" alt="Animal Hunting">
+                    </div>
+                    <button class="toggle-btn on" id="animal-toggle" onclick="toggleAnimals()">☀️ Day Time</button>
+                </div>
+
+                <!-- Quiz -->
+                <div class="visual-content" id="quiz-visual">
+                    <div class="quiz-container">
+                        <div class="quiz-question" id="question-1">
+                            <h3>Question 1 of 10: What helps plants make their own food?</h3>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(1,'a',this)">A) Soil Only</div>
+                                <div class="quiz-option" onclick="checkAnswer(1,'b',this)">B)Water only </div>
+                                <div class="quiz-option" onclick="checkAnswer(1,'c',this)">C)Sunlight </div>
+                            </div>
+                        </div>
+                        <div class="quiz-question" id="question-2" style="display:none;">
+                            <h3>Question 2 of 10: What is the process called when plants make food using sunlight?</h3>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(2,'a',this)">A) Breathing</div>
+                                <div class="quiz-option" onclick="checkAnswer(2,'b',this)">B) Photosynthesis</div>
+                                <div class="quiz-option" onclick="checkAnswer(2,'c',this)">C) Digestion</div>
+                            </div>
+                        </div>
+                        <div class="quiz-question" id="question-3" style="display:none;">
+                            <h3>Question 3 of 10: Why do humans need light?</h3>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(3,'a',this)">A) To see and stay healthy</div>
+                                <div class="quiz-option" onclick="checkAnswer(3,'b',this)">B) To sleep all day</div>
+                                <div class="quiz-option" onclick="checkAnswer(3,'c',this)">C) To eat more food</div>
+                            </div>
+                        </div>
+                        <div class="quiz-question" id="question-4" style="display:none;">
+                            <h3>Question 4 of 10: Which vitamin do we get from sunlight?</h3>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(4,'a',this)">A) Vitamin C</div>
+                                <div class="quiz-option" onclick="checkAnswer(4,'b',this)">B) Vitamin A</div>
+                                <div class="quiz-option" onclick="checkAnswer(4,'c',this)">C) Vitamin D</div>
+                            </div>
+                        </div>
+                        <div class="quiz-question" id="question-5" style="display:none;">
+                            <h3>Question 5 of 10: Which animals are active at night?</h3>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(5,'a',this)">A) Owls and bats</div>
+                                <div class="quiz-option" onclick="checkAnswer(5,'b',this)">B) Cows and horses</div>
+                                <div class="quiz-option" onclick="checkAnswer(5,'c',this)">C) Chickens and ducks</div>
+                            </div>
+                        </div>
+                        <div class="quiz-question" id="question-6" style="display:none;">
+                            <h3>Question 6 of 10: What happens to plants without sunlight?</h3>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(6,'a',this)">A) They grow faster</div>
+                                <div class="quiz-option" onclick="checkAnswer(6,'b',this)">B) They turn yellow and weak</div>
+                                <div class="quiz-option" onclick="checkAnswer(6,'c',this)">C) They become colorful</div>
+                            </div>
+                        </div>
+                        <div class="quiz-question" id="question-7" style="display:none;">
+                            <h3>Question 7 of 10: How does light help us do our homework?</h3>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(7,'a',this)">A) It helps us see clearly and write well</div>
+                                <div class="quiz-option" onclick="checkAnswer(7,'b',this)">B) It makes homework disappear</div>
+                                <div class="quiz-option" onclick="checkAnswer(7,'c',this)">C) It makes us sleepy</div>
+                            </div>
+                        </div>
+                        <div class="quiz-question" id="question-8" style="display:none;">
+                            <h3>Question 8 of 10: What do plants give us when they use sunlight?</h3>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(8,'a',this)">A) Carbon dioxide</div>
+                                <div class="quiz-option" onclick="checkAnswer(8,'b',this)">B) Oxygen</div>
+                                <div class="quiz-option" onclick="checkAnswer(8,'c',this)">C) Water</div>
+                            </div>
+                        </div>
+                        <div class="quiz-question" id="question-9" style="display:none;">
+                            <h3>Question 9 of 10: What happens if there is no light at night?</h3>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(9,'a',this)">A) We cannot see things clearly</div>
+                                <div class="quiz-option" onclick="checkAnswer(9,'b',this)">B) Plants start walking</div>
+                                <div class="quiz-option" onclick="checkAnswer(9,'c',this)">C) Animals stop breathing</div>
+                            </div>
+                        </div>
+                        <div class="quiz-question" id="question-10" style="display:none;">
+                            <h3>Question 10 of 10: What is the main source of light and energy for Earth?</h3>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(10,'a',this)">A) The Moon</div>
+                                <div class="quiz-option" onclick="checkAnswer(10,'b',this)">B) The Stars</div>
+                                <div class="quiz-option" onclick="checkAnswer(10,'c',this)">C) The Sun </div>
+                            </div>
+                        </div>
+                        <div class="quiz-result" id="quiz-result"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="description-section">
+                <!-- Plants Description -->
+                <div class="description-content active" id="plants-desc">
+                    <div class="description-box">
+                        <h2 style="color: #4CAF50;">🌱 Light and Plants</h2>
+                        <p id="plant-text"></p>
+                    </div>
+                    <div class="activity-buttons">
+                        <button class="activity-btn plants-btn active" data-activity="photosynthesis" onclick="showPlantActivity(this)">🍃 Food</button>
+                        <button class="activity-btn plants-btn" data-activity="growth" onclick="showPlantActivity(this)">📏 Growth</button>
+                        <button class="activity-btn plants-btn" data-activity="flowers" onclick="showPlantActivity(this)">🌸 Flowers</button>
+                        <button class="activity-btn plants-btn" data-activity="green" onclick="showPlantActivity(this)">💚 Green</button>
+                        <button class="activity-btn plants-btn" data-activity="direction" onclick="showPlantActivity(this)">🌿 Direction</button>
+                        <button class="activity-btn plants-btn" data-activity="oxygen" onclick="showPlantActivity(this)">💨 Oxygen</button>
+                    </div>
+                </div>
+
+                <!-- Humans Description -->
+                <div class="description-content" id="humans-desc">
+                    <div class="description-box">
+                        <h2 style="color: #2196F3;">👦 Light and Humans</h2>
+                        <p id="human-text"></p>
+                    </div>
+                    <div class="activity-buttons">
+                        <button class="activity-btn humans-btn active" data-activity="reading" onclick="showHumanActivity(this)">📚 Reading</button>
+                        <button class="activity-btn humans-btn" data-activity="playing" onclick="showHumanActivity(this)">🎮 Playing</button>
+                        <button class="activity-btn humans-btn" data-activity="homework" onclick="showHumanActivity(this)">✏️ Homework</button>
+                        <button class="activity-btn humans-btn" data-activity="vitamin" onclick="showHumanActivity(this)">💊 Vitamin D</button>
+                        <button class="activity-btn humans-btn" data-activity="mood" onclick="showHumanActivity(this)">😊 Mood</button>
+                        <button class="activity-btn humans-btn" data-activity="sleep" onclick="showHumanActivity(this)">😴 Sleep</button>
+                    </div>
+                </div>
+
+                <!-- Animals Description -->
+                <div class="description-content" id="animals-desc">
+                    <div class="description-box">
+                        <h2 style="color: #FF9800;">🦁 Light and Animals</h2>
+                        <p id="animal-text"></p>
+                    </div>
+                    <div class="activity-buttons">
+                        <button class="activity-btn animals-btn active" data-activity="hunting" onclick="showAnimalActivity(this)">🍖 Food</button>
+                        <button class="activity-btn animals-btn" data-activity="danger" onclick="showAnimalActivity(this)">⚠️ Danger</button>
+                        <button class="activity-btn animals-btn" data-activity="migration" onclick="showAnimalActivity(this)">✈️ Migration</button>
+                        <button class="activity-btn animals-btn" data-activity="warmth" onclick="showAnimalActivity(this)">🔥 Warmth</button>
+                        <button class="activity-btn animals-btn" data-activity="navigation" onclick="showAnimalActivity(this)">🧭 Navigate</button>
+                    </div>
+                </div>
+
+            </div> <!-- ✅ description-section -->
+        </div> <!-- ✅ main-content -->
+
+    <script>
+
+        let plantState = true, humanState = true, animalState = true;
+        let currentPlant = 'photosynthesis', currentHuman = 'reading', currentAnimal = 'hunting';
+        let currentQuestion = 1;
+
+        const plantImages = {
+            photosynthesis: 'photosynthesis.png',
+            growth: 'Growth.png',
+            flowers: 'flowers.png',
+            green: 'green.png',
+            direction: 'direction.png',
+            oxygen: 'oxygen.png'
+        };
+
+        const humanImages = {
+            reading: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400',
+            playing: 'playing.png',
+            homework: 'task.png',
+            vitamin: 'vitamind.png',
+            mood: 'mood.png',
+            sleep: 'sleep.png'
+        };
+
+        const animalImages = {
+            hunting: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=400',
+            danger: 'danger.png',
+            migration: 'migration.png',
+            warmth: 'warmth.png',
+            navigation: 'navigate.png',
+            communication: 'signal.png'
+        };
+
+        const plantTexts = {
+            photosynthesis: { on: "Light helps plants make their own food.<br>They use sunlight, water and air.<br>This is called photosynthesis!", off: "No light = plants cannot make food.<br>They become weak and yellow.<br>They may stop growing." },
+            growth: { on: "Sunlight helps plants grow tall and strong.<br>They make more leaves and stems.<br>More light = bigger plants!", off: "Without light plants stop growing.<br>They stay small and weak.<br>Stems become thin." },
+            flowers: { on: "Light helps plants make beautiful flowers.<br>Flowers become colorful and bright.<br>Bees come to visit!", off: "No light = very few or no flowers.<br>Flowers stay small and pale.<br>Plants look sad." },
+            green: { on: "Sunlight keeps plants bright green.<br>Green color helps catch light.<br>Healthy plants are green!", off: "Without light plants turn yellow.<br>They lose their green color.<br>They look sick." },
+            direction: { on: "Plants grow towards the light.<br>They turn their leaves to the sun.<br>This is called phototropism!", off: "No light = plants grow confused.<br>They bend in wrong directions.<br>They may fall over." },
+            oxygen: { on: "Plants use light to give us oxygen.<br>We breathe fresh air thanks to them.<br>Thank you plants!", off: "No light = no oxygen from plants.<br>Plants even use oxygen themselves.<br>Air becomes less fresh." }
+        };
+
+        const humanTexts = {
+            reading: { on: "Light helps us read books easily.<br>We see words clearly.<br>Reading is fun with light!", off: "No light = hard to read.<br>Eyes get tired very fast.<br>We may hurt our eyes." },
+            playing: { on: "With light we play safely outside.<br>We see the ball and friends.<br>Games are exciting!", off: "Dark = dangerous to play.<br>We can fall or bump into things.<br>No fun in dark." },
+            homework: { on: "Light helps us do homework well.<br>We write neatly and see clearly.<br>We learn better!", off: "No light = homework is hard.<br>We make many mistakes.<br>Eyes hurt a lot." },
+            vitamin: { on: "Sunlight gives us Vitamin D.<br>It makes bones and teeth strong.<br>We grow healthy!", off: "No sun = less Vitamin D.<br>Bones become weak.<br>We feel tired often." },
+            mood: { on: "Bright light makes us happy.<br>We smile and feel energetic.<br>Sunshine is good!", off: "Dark days make us sad.<br>We have low energy.<br>We don't feel like playing." },
+            sleep: { on: "Morning light wakes us up.<br>Night darkness helps us sleep.<br>We feel fresh every day!", off: "No proper light = sleep is confused.<br>We feel sleepy in day.<br>We stay tired." }
+        };
+
+        const animalTexts = {
+            hunting: { on: "Day animals find food easily in light.<br>They see fruits and insects clearly.<br>They eat well!", off: "Night animals hunt in dark.<br>They have special eyes or ears.<br>Some prefer no light." },
+            danger: { on: "Light helps animals see danger.<br>They run away from enemies.<br>They stay safe!", off: "Dark = hard to see danger.<br>Predators can sneak up.<br>It's scary at night." },
+            migration: { on: "Birds use sun to travel far.<br>They know which way to fly.<br>Light guides them!", off: "No sun = birds get lost.<br>They wait for daylight.<br>Migration stops at night." },
+            warmth: { on: "Sun gives warmth to lizards.<br>They become active and fast.<br>Light = energy!", off: "No sun = lizards feel cold.<br>They move slowly or sleep.<br>They wait for morning." },
+            navigation: { on: "Bees use sun like a compass.<br>They find home easily.<br>Light shows the way!", off: "Dark = many animals stay home.<br>No sun to guide them.<br>They wait for light." },
+            communication: { on: "Animals show colors in daylight.<br>Bright feathers attract friends.<br>Light makes signals clear!", off: "Dark = colors disappear.<br>Animals use sound or smell.<br>Light helps show beauty." }
+        };
+
+function showSection(section, event){
+    document.querySelectorAll('.nav-btn').forEach(btn=>btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    document.querySelectorAll('.visual-content, .description-content')
+        .forEach(el=>el.classList.remove('active'));
+
+    // Reset layout first
+    document.querySelector('.visual-section').classList.remove('quiz-full');
+    document.querySelector('.description-section').classList.remove('quiz-hide');
+
+    document.getElementById(section+'-visual').classList.add('active');
+
+    if(section !== 'quiz'){
+        document.getElementById(section+'-desc').classList.add('active');
+    }
+
+    // 🔥 QUIZ SPECIAL LAYOUT
+    if(section === 'quiz'){
+        document.querySelector('.visual-section').classList.add('quiz-full');
+        document.querySelector('.description-section').classList.add('quiz-hide');
+        resetQuiz();
+    }
+}
+
+
+        function showPlantActivity(btn){ 
+            currentPlant = btn.dataset.activity; 
+            document.querySelectorAll('.plants-btn').forEach(b=>b.classList.remove('active')); 
+            btn.classList.add('active'); 
+            updatePlantDisplay(); 
+        }
+        
+        function showHumanActivity(btn){ 
+            currentHuman = btn.dataset.activity; 
+            document.querySelectorAll('.humans-btn').forEach(b=>b.classList.remove('active')); 
+            btn.classList.add('active'); 
+            updateHumanDisplay(); 
+        }
+        
+        function showAnimalActivity(btn){ 
+            currentAnimal = btn.dataset.activity; 
+            document.querySelectorAll('.animals-btn').forEach(b=>b.classList.remove('active')); 
+            btn.classList.add('active'); 
+            updateAnimalDisplay(); 
+        }
+
+        function togglePlant(){ plantState=!plantState; updatePlantDisplay(); }
+        function toggleHuman(){ humanState=!humanState; updateHumanDisplay(); }
+        function toggleAnimals(){ animalState=!animalState; updateAnimalDisplay(); }
+
+        function updatePlantDisplay(){
+            document.getElementById('plant-text').innerHTML = plantTexts[currentPlant][plantState?'on':'off'];
+            document.getElementById('plant-img').src = plantImages[currentPlant];
+            const container = document.getElementById('plant-image'); 
+            container.classList.toggle('no-light',!plantState);
+            const toggleBtn = document.getElementById('plant-toggle'); 
+            toggleBtn.textContent = plantState?'☀️ Sunlight ON':'🌑 Sunlight OFF'; 
+            toggleBtn.className = plantState?'toggle-btn on':'toggle-btn off';
+        }
+        
+        function updateHumanDisplay(){
+            document.getElementById('human-text').innerHTML = humanTexts[currentHuman][humanState?'on':'off'];
+            document.getElementById('human-img').src = humanImages[currentHuman];
+            const container = document.getElementById('human-image'); 
+            container.classList.toggle('no-light',!humanState);
+            const toggleBtn = document.getElementById('human-toggle'); 
+            toggleBtn.textContent = humanState?'💡 Light ON':'🌑 Light OFF'; 
+            toggleBtn.className = humanState?'toggle-btn on':'toggle-btn off';
+        }
+        
+        function updateAnimalDisplay(){
+            document.getElementById('animal-text').innerHTML = animalTexts[currentAnimal][animalState?'on':'off'];
+            document.getElementById('animal-img').src = animalImages[currentAnimal];
+            const container = document.getElementById('animal-image'); 
+            container.classList.toggle('no-light',!animalState);
+            const toggleBtn = document.getElementById('animal-toggle'); 
+            toggleBtn.textContent = animalState?'☀️ Day Time':'🌙 Night Time'; 
+            toggleBtn.className = animalState?'toggle-btn on':'toggle-btn off';
+        }
+
+        function checkAnswer(q, ans, el){
+            // Prevent clicking if already answered
+            if(el.classList.contains('correct') || el.classList.contains('wrong')){
+                return;
+            }
+            
+            // Define correct answers for each question
+            const correctAnswers = {
+                1: 'c',  // Sunlight
+                2: 'b',  // Photosynthesis
+                3: 'a',  // To see and stay healthy
+                4: 'c',  // Vitamin D
+                5: 'a',  // Owls and bats
+                6: 'b',  // They turn yellow and weak
+                7: 'a',  // It helps us see clearly and write well
+                8: 'b',  // Oxygen
+                9: 'a',  // To find their way when flying long distances
+                10: 'c'  // The Sun
+            };
+            
+            const isCorrect = ans === correctAnswers[q];
+            
+            // Mark the selected answer
+            el.classList.add(isCorrect ? 'correct' : 'wrong');
+            
+            // If correct, move to next question after a short delay
+            if(isCorrect){
+                // Disable all options in current question
+                el.parentElement.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.style.pointerEvents = 'none';
+                });
+                
+                setTimeout(() => {
+                    if(q < 10){
+                        // Hide current question and show next
+                        document.getElementById('question-' + q).style.display = 'none';
+                        document.getElementById('question-' + (q + 1)).style.display = 'block';
+                        currentQuestion = q + 1;
+                        } else {
+    // Quiz completed - show results
+    document.getElementById('question-10').style.display = 'none';
+    const res = document.getElementById('quiz-result');
+    res.style.display = 'block';
+    res.innerHTML = `🎉 Quiz Complete! 🎉<br><br>You got all 10 questions correct!<br><br>Restarting quiz... 🔄`;
+
+    // ⏳ Auto reset quiz after 2 seconds
+    setTimeout(() => {
+        resetQuiz();
+    }, 2000);
+}
+
+                }, 1000);
+            } else {
+                // If wrong, show message and allow retry
+                setTimeout(() => {
+                    el.classList.remove('wrong');
+                }, 800);
+            }
+        }
+
+        function resetQuiz(){
+            currentQuestion = 1;
+            // Hide all questions except first
+            for(let i = 1; i <= 10; i++){
+                const q = document.getElementById('question-' + i);
+                if(q){
+                    q.style.display = i === 1 ? 'block' : 'none';
+                    // Reset all options
+                    q.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('correct', 'wrong');
+                        opt.style.pointerEvents = 'auto';
+                    });
+                }
+            }
+            // Hide result
+            document.getElementById('quiz-result').style.display = 'none';
+        }
+
+        window.onload=function(){ 
+            updatePlantDisplay(); 
+            updateHumanDisplay(); 
+            updateAnimalDisplay(); 
+        };
+    </script>
+</body>
+</html>
